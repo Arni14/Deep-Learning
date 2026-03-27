@@ -39,8 +39,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ['var(--font-serif)', 'Georgia', 'serif'],
-        sans:  ['var(--font-sans)',  'system-ui', 'sans-serif'],
+        serif: ['Georgia', 'Cambria', '"Times New Roman"', 'serif'],
+        sans:  ['system-ui', 'ui-sans-serif', 'sans-serif'],
       },
     },
   },

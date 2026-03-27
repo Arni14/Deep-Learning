@@ -26,7 +26,7 @@ function LogForm() {
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  const [date, setDate] = useState(searchParams.get('date') ?? todayISO());
+  const [date, setDate] = useState(searchParams?.get('date') ?? todayISO());
   const [form, setForm] = useState<FormState>({
     workout: '', meals: '', sleep_hours: '', sleep_notes: '', journal: '',
   });
@@ -102,7 +102,7 @@ function LogForm() {
       icon: '🏃',
       title: 'Movement',
       placeholder:
-        'What did you do for your body today? A workout, a walk, stretching — whatever it was. Or nothing, and that's okay too.',
+        "What did you do for your body today? A workout, a walk, stretching -- whatever it was. Or nothing, and that is okay too.",
       rows: 3,
     },
     {

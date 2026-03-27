@@ -13,7 +13,7 @@
   }
 
   ::selection {
-    @apply bg-sage-100 text-sage-800;
+    @apply bg-sage-100 text-sage-700;
   }
 }
 
