@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { width: 320px; font-family: system-ui, sans-serif; padding: 12px; }
+    h3 { margin: 0 0 8px 0; }
+    textarea { width: 100%; height: 90px; font-size: 13px; box-sizing: border-box; }
+    input[type="password"] { width: 100%; box-sizing: border-box; }
+    label { font-size: 12px; font-weight: 600; display: block; margin-top: 8px; }
+    button { margin-top: 10px; width: 100%; padding: 8px; cursor: pointer; }
+    .stats { font-size: 12px; color: #555; margin-top: 8px; }
+    .toggle-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .toggle-row label { margin: 0; }
+  </style>
+</head>
+<body>
+  <h3>Mindful Scroll</h3>
+
+  <div class="toggle-row">
+    <input type="checkbox" id="enabled" />
+    <label for="enabled">Watching enabled</label>
+  </div>
+
+  <label for="goals">What do you want less of? What are your goals here?</label>
+  <textarea id="goals" placeholder="e.g. Less outrage-bait, comparison content, and comment arguments. I want to feel calm and just see friends' updates."></textarea>
+
+  <label for="apiKey">Anthropic API key</label>
+  <input type="password" id="apiKey" placeholder="sk-ant-..." />
+
+  <button id="save">Save</button>
+
+  <div class="stats" id="stats"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

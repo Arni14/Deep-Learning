@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Mindful Scroll — Outrage-Bait Watcher",
+  "version": "0.1.0",
+  "description": "Watches your Instagram feed and flags posts that look like outrage-bait or work against goals you set, using Claude.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.instagram.com/*", "https://api.anthropic.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
