@@ -11,11 +11,17 @@ describe in plain language.
 - A content script watches the feed (`article` elements) as posts scroll
   into view, and pulls their visible text: caption, image alt text, and any
   comments rendered on screen.
+- Reels are detected separately: each reel slide is a full-viewport `video`
+  container rather than an `article`, so the content script walks up from
+  every `<video>` to the nearest ancestor that's roughly viewport-sized and
+  treats that as the post. This is more durable than chasing Instagram's
+  obfuscated class names.
 - That text, plus your stated goals, is sent to a background service worker,
   which asks Claude (`claude-haiku-4-5`) to decide whether the post is
   outrage-bait / against your goals, and why.
 - Flagged posts get blurred in place with a one-line reason and a
-  "Show anyway" button.
+  "Show anyway" button. Flagged reels also get paused so they don't keep
+  autoplaying behind the blur; clicking "Show anyway" resumes them.
 
 ## Setup
 
@@ -35,8 +41,11 @@ describe in plain language.
   extraction relies on the stable `article` tag and raw `innerText` rather
   than precise field parsing — noisy UI text (like counts and timestamps)
   rides along with the actual content, which Claude is generally fine with.
-- Only the home feed is covered in this MVP (Reels/Explore have different
-  DOM structures and aren't handled yet).
+- Home feed and Reels (standalone viewer and Reels tab) are covered; Explore
+  grid and Stories aren't handled yet.
+- The viewport-height heuristic used to find reel slides assumes each reel
+  is rendered close to full-screen, which holds for Instagram's current
+  Reels viewer but could need adjusting if their layout changes.
 - Your API key is stored in `chrome.storage.local` (unencrypted, local to
   your browser profile) — don't use this on a shared machine.
 - Each newly-seen post costs one Claude API call; re-renders of the same
